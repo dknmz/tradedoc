@@ -35,11 +35,7 @@ module Tradedoc
               w.render(obj.note, as: "cbc:Note")
               w.render(obj.currency_code, as: "cbc:DocumentCurrencyCode", listAgencyID: Code::Agency::CEFACT)
               w.render(obj.invoice_period, as: "InvoicePeriod")
-              w.render(obj.purchase_order_number) do |po_number|
-                w.add("cac:OrderReference") do
-                  w.render(po_number, as: "cbc:ID")
-                end
-              end
+              w.render(obj.purchase_order_number, ReferenceID, as: "cac:OrderReference")
               w.render(obj.supplier) do |supplier|
                 w.add("cac:AccountingSupplierParty") do
                   w.render(supplier, as: "cac:Party")
@@ -72,10 +68,7 @@ module Tradedoc
                 r.parse("cac:LegalMonetaryTotal", :MonetaryTotal) { inv.monetary_total = it }
                 r.parse("cac:TaxTotal", :TaxBreakdown) { inv.monetary_total.tax_breakdown = it }
                 r.parse_list("cac:InvoiceLine", :InvoiceLine) { inv.lines = it }
-
-                r.with_node("cac:OrderReference") do
-                  r.parse("cbc:ID", :String) { inv.purchase_order_number = it }
-                end
+                r.parse("cac:OrderReference", ReferenceID) { inv.purchase_order_number = it }
 
                 # The due date may have been put into payment means
                 # This is allowed per the Peppol docs

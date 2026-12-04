@@ -50,7 +50,8 @@ RSpec.describe(Tradedoc::Model::Invoice) do
             description: "500kg anvil",
             seller_assigned_id: "ANV500",
             tax_category: {
-              code: "S"
+              code: "S",
+              tax_scheme: "VAT"
             }
           ),
           price: {

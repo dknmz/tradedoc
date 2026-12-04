@@ -44,20 +44,22 @@ module Tradedoc
       #     - A valid coder class (responds to .dump and .parse)
       # @return [Class]
       def coder_for(coder_ref)
+        coders_with_ruby_type = coders.select { it.respond_to?(:ruby_type) }
+
         matches = case coder_ref
         in Class => coder if coders.include?(coder)
           [coder]
         in Class => ruby_type
-          coders.select { it.ruby_type == ruby_type }
+          coders_with_ruby_type.select { it.ruby_type == ruby_type }
         in Symbol => type_sym
-          coders.select { it.ruby_type.name.split("::").last == type_sym.to_s }
+          coders_with_ruby_type.select { it.ruby_type.name.split("::").last == type_sym.to_s }
         end
 
         if matches.none?
           raise "couldn't find a coder for '#{coder_ref}'"
         end
 
-        # This shouldn't happen unless there's a misconfigure in this library itself.
+        # This shouldn't happen unless there's a misconfiguration in this library itself.
         if matches.count > 1
           raise "found multiple coders for #{coder_ref}: #{matches}"
         end
