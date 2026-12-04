@@ -13,11 +13,7 @@ module Tradedoc
               w.render(obj.rate_percent, as: "cbc:Percent")
               w.render(obj.exemption_reason_code, as: "cbc:TaxExemptionReasonCode")
               w.render(obj.exemption_reason, as: "cbc:TaxExemptionReason")
-              w.render(obj.tax_scheme) do |tax_scheme|
-                w.add("cac:TaxScheme") do
-                  w.render(tax_scheme, as: "cbc:ID")
-                end
-              end
+              w.render(obj.tax_scheme, ReferenceID, as: "cac:TaxScheme")
             end
           end
 
@@ -27,7 +23,7 @@ module Tradedoc
               r.parse("cbc:Percent", :BigDecimal) { cat.rate_percent = it }
               r.parse("cbc:TaxExemptionReason", :String) { cat.exemption_reason = it }
               r.parse("cbc:TaxExemptionReasonCode", :String) { cat.exemption_reason_code = it }
-              r.parse("cac:TaxScheme/cbc:ID", :String) { cat.tax_scheme = it }
+              r.parse("cac:TaxScheme", ReferenceID) { cat.tax_scheme = it }
             end
           end
         end

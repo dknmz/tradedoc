@@ -11,11 +11,7 @@ module Tradedoc
             w.add(as) do
               w.render(obj.description, as: "cbc:Description")
               w.render(obj.name, as: "cbc:Name")
-              w.render(obj.seller_assigned_id) do |id|
-                w.add("cac:SellersItemIdentification") do
-                  w.render(id, as: "cbc:ID")
-                end
-              end
+              w.render(obj.seller_assigned_id, ReferenceID, as: "cac:SellersItemIdentification")
               w.render(obj.tax_category, as: "cac:ClassifiedTaxCategory")
             end
           end
@@ -24,9 +20,7 @@ module Tradedoc
             ruby_type.new.tap do |prod|
               r.parse("cbc:Description", :String) { prod.description = it }
               r.parse("cbc:Name", :String) { prod.name = it }
-              r.with_node("cac:SellersItemIdentification") do
-                r.parse("cbc:ID", :String) { prod.seller_assigned_id = it }
-              end
+              r.parse("cac:SellersItemIdentification", ReferenceID) { prod.seller_assigned_id = it }
               r.parse("cac:ClassifiedTaxCategory", :TaxCategory) { prod.tax_category = it }
             end
           end
