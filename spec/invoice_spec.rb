@@ -41,6 +41,23 @@ RSpec.describe(Tradedoc::Model::Invoice) do
             }
           }
         }
+      ],
+      lines: [
+        {
+          id: "1",
+          product: Tradedoc::Model::Product.new(
+            name: "ACME Anvil",
+            description: "500kg anvil",
+            seller_assigned_id: "ANV500",
+            tax_category: {
+              code: "S"
+            }
+          ),
+          price: {
+            gross: Money.new(1000, "EUR")
+          },
+          total_excluding_tax: Money.new(1000, "EUR")
+        }
       ]
     )
   end
