@@ -3,6 +3,8 @@
 
 ### Added
 
+* Support for **Order** documents. This allows generating an outgoing purchase order
+  to send to a supplier. At present only **UBL** encoding/decoding is supported.
 * Handling invoice business process and specification IDs. Required for Peppol.
 * Handling trade party electronic address. Required for Peppol.
 
