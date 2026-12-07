@@ -5,6 +5,8 @@ require "pry"
 
 require_relative "support/xsd_validation"
 
+require "tradedoc/test/rspec"
+
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure
   config.example_status_persistence_file_path = ".rspec_status"
