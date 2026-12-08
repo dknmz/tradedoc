@@ -67,7 +67,7 @@ module Tradedoc
               end
             end
             r.with_node("ram:SpecifiedLineTradeDelivery") do
-              r.parse("ram:BilledQuantity", :BigDecimal) { line.invoiced_quantity = it }
+              r.parse("ram:BilledQuantity", :Quantity) { line.invoiced_quantity = it }
             end
 
             r.with_node("ram:SpecifiedLineTradeSettlement") do

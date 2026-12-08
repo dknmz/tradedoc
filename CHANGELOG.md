@@ -3,6 +3,8 @@
 
 ### Changed
 
+* Quantity is now its own object that includes the unit code which is required
+  to generate a valid document.
 * Complete list of national clearing systems supported by both CII and UBL
 
 [0.2.0] - 2026-09-30

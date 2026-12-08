@@ -63,7 +63,7 @@ RSpec.describe(Tradedoc::Model::Invoice) do
             seller_assigned_id: "ANV500",
             tax_category: {code: "S", tax_scheme: "VAT", rate_percent: 23.0}
           },
-          invoiced_quantity: 1,
+          invoiced_quantity: {amount: 1.0, unit_code: "C62"},
           price: {
             gross: Money.new(2438_21, "EUR"),
             net: Money.new(2438_21, "EUR"),

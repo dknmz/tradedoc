@@ -13,6 +13,7 @@ require_relative "model/exchange_rate"
 require_relative "model/financial_institution"
 require_relative "model/period"
 require_relative "model/price"
+require_relative "model/quantity"
 require_relative "model/tax_category"
 require_relative "model/tax_subtotal"
 
