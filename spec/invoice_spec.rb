@@ -192,6 +192,12 @@ RSpec.describe(Tradedoc::Model::Invoice) do
     it "can serialize a comprehensive model" do
       expect(comprehensive_model.dump(fmt)).to(be_a(Nokogiri::XML::Document))
     end
+
+    it "preserves attributes when re-parsing" do
+      dumped = comprehensive_model.dump(fmt)
+      parsed = Tradedoc.parse(dumped)
+      expect(parsed.dump(fmt).to_xml).to(eq(dumped.to_xml))
+    end
   end
 
   describe "APEH" do
