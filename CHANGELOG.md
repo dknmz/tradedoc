@@ -7,6 +7,10 @@
   to generate a valid document.
 * Complete list of national clearing systems supported by both CII and UBL
 
+### Fixed
+
+* UBL invoices: parsing the `specification_id` (`CustomizationID`)
+
 [0.2.0] - 2026-09-30
 --------------------
 

@@ -59,6 +59,7 @@ module Tradedoc
           def self.parse(r)
             ruby_type.new.tap do |inv|
               r.with_node("inv:Invoice") do
+                r.parse("cbc:CustomizationID", :String) { inv.specification_id = it }
                 r.parse("cbc:ID", :String) { inv.invoice_number = it }
                 r.parse("cbc:IssueDate", :Date) { inv.issue_date = it }
                 r.parse("cbc:DueDate", :Date) { inv.due_date = it }
