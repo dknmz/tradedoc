@@ -28,6 +28,7 @@ module Tradedoc
           def self.dump(w, obj)
             w.add("inv:Invoice", NS) do
               w.render(obj.specification_id, as: "cbc:CustomizationID")
+              w.render(obj.business_process_id, as: "cbc:ProfileID")
               w.render(obj.invoice_number, as: "cbc:ID")
               w.render(obj.issue_date, as: "IssueDate")
               w.render(obj.due_date, as: "DueDate")
@@ -59,6 +60,8 @@ module Tradedoc
           def self.parse(r)
             ruby_type.new.tap do |inv|
               r.with_node("inv:Invoice") do
+                r.parse("cbc:CustomizationID", :String) { inv.specification_id = it }
+                r.parse("cbc:ProfileID", :String) { inv.business_process_id = it }
                 r.parse("cbc:ID", :String) { inv.invoice_number = it }
                 r.parse("cbc:IssueDate", :Date) { inv.issue_date = it }
                 r.parse("cbc:DueDate", :Date) { inv.due_date = it }

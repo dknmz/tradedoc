@@ -3,6 +3,8 @@ RSpec.describe(Tradedoc::Model::Invoice) do
 
   let(:comprehensive_model) do
     Tradedoc::Model::Invoice.new(
+      specification_id: "urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0",
+      business_process_id: "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0",
       invoice_number: "INV-260824-40000",
       issue_date: Date.new(2026, 8, 24),
       invoice_type_code: "380",
@@ -10,7 +12,6 @@ RSpec.describe(Tradedoc::Model::Invoice) do
       due_date: Date.new(2026, 9, 30),
       purchase_order_number: "PO-12345",
       note: "Please pay promptly",
-      specification_id: "urn:cen.eu:en16931:2017",
       invoice_period: {
         start_date: Date.new(2026, 7, 1),
         end_date: Date.new(2026, 7, 31)
@@ -18,12 +19,32 @@ RSpec.describe(Tradedoc::Model::Invoice) do
       buyer: {
         name: "Purchasing Corp.",
         vat_number: "DK00001",
-        legal_registration_id: "00001"
+        legal_registration_id: "00001",
+        address: {
+          country: {iso_code: "DK"},
+          city: "Copenhagen",
+          postal_code: "2300",
+          lines: ["Ørestads Boulevard 43F"]
+        },
+        electronic_address: {
+          id: "1111111122",
+          scheme: "9945"
+        }
       },
       supplier: {
         name: "Acme GmbH",
         vat_number: "DE00002",
-        legal_registration_id: "X/00002"
+        legal_registration_id: "X/00002",
+        address: {
+          country: {iso_code: "DE"},
+          city: "Hamburg",
+          postal_code: "20251",
+          lines: ["Eppendorfer Landstraße 24"]
+        },
+        electronic_address: {
+          id: "1111111133",
+          scheme: "9945"
+        }
       },
       payment_means: [
         {
@@ -41,7 +62,41 @@ RSpec.describe(Tradedoc::Model::Invoice) do
             }
           }
         }
-      ]
+      ],
+      lines: [
+        {
+          id: "1",
+          product: {
+            name: "ACME Anvil",
+            description: "500kg anvil",
+            seller_assigned_id: "ANV500",
+            tax_category: {code: "S", tax_scheme: "VAT", rate_percent: 23.0}
+          },
+          invoiced_quantity: {amount: 1.0, unit_code: "C62"},
+          price: {
+            gross: Money.new(2438_21, "EUR"),
+            net: Money.new(2438_21, "EUR"),
+            base_quantity: 1.0
+          },
+          total_excluding_tax: Money.new(2438_21, "EUR")
+        }
+      ],
+      monetary_total: {
+        line_items_tax_exclusive: Money.new(2438_21, "EUR"),
+        tax_exclusive: Money.new(2438_21, "EUR"),
+        tax_inclusive: Money.new(2999_00, "EUR"),
+        payable: Money.new(2999_00, "EUR"),
+        tax_breakdown: {
+          total_tax: Money.new(560_79, "EUR"),
+          subtotals: [
+            {
+              taxable_amount: Money.new(2438_21, "EUR"),
+              tax_amount: Money.new(560_79, "EUR"),
+              tax_category: {code: "S", tax_scheme: "VAT", rate_percent: 23.0}
+            }
+          ]
+        }
+      }
     )
   end
 
@@ -145,6 +200,12 @@ RSpec.describe(Tradedoc::Model::Invoice) do
 
     it "can serialize a comprehensive model" do
       expect(comprehensive_model.dump(fmt)).to(be_a(Nokogiri::XML::Document))
+    end
+
+    it "preserves attributes when re-parsing" do
+      dumped = comprehensive_model.dump(fmt)
+      parsed = Tradedoc.parse(dumped)
+      expect(parsed.dump(fmt).to_xml).to(eq(dumped.to_xml))
     end
   end
 

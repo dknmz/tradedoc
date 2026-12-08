@@ -32,7 +32,7 @@ module Tradedoc
           def self.parse(r)
             ruby_type.new.tap do |line|
               r.parse("cbc:ID", :String) { line.id = it }
-              r.parse("cbc:InvoicedQuantity", :BigDecimal) { line.invoiced_quantity = it }
+              r.parse("cbc:InvoicedQuantity", :Quantity) { line.invoiced_quantity = it }
               r.parse("cbc:LineExtensionAmount", :Money) { line.total_excluding_tax = it }
               r.with_node("cac:TaxTotal") do
                 r.parse("cbc:TotalTax", :Money) { line.total_tax = it }

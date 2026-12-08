@@ -8,7 +8,7 @@ module Tradedoc
       has :note, String
 
       # [BT-129]
-      has :invoiced_quantity, BigDecimal
+      has :invoiced_quantity, Quantity
 
       # [BT-131] Total after discounts and charges, excluding vat
       has :total_excluding_tax, Money

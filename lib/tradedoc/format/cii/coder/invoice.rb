@@ -26,8 +26,14 @@ module Tradedoc
 
           def self.dump(w, obj)
             w.add("rsm:CrossIndustryInvoice", NS) do
-              w.render(obj.specification_id) do |spec_id|
-                w.add("rsm:ExchangedDocumentContext") do
+              w.add("rsm:ExchangedDocumentContext") do
+                w.render(obj.business_process_id) do |id|
+                  w.add("ram:BusinessProcessSpecifiedDocumentContextParameter") do
+                    w.render(id, as: "ram:ID")
+                  end
+                end
+
+                w.render(obj.specification_id) do |spec_id|
                   w.add("ram:GuidelineSpecifiedDocumentContextParameter") do
                     w.render(spec_id, as: "ram:ID")
                   end
@@ -74,7 +80,12 @@ module Tradedoc
             ruby_type.new.tap do |inv|
               r.with_node("rsm:CrossIndustryInvoice") do
                 r.with_node("rsm:ExchangedDocumentContext") do
-                  r.parse("ram:GuidelineSpecifiedDocumentContextParameter/ram:ID", :String) { inv.specification_id = it }
+                  r.parse("ram:BusinessProcessSpecifiedDocumentContextParameter/ram:ID", :String) do
+                    inv.business_process_id = it
+                  end
+                  r.parse("ram:GuidelineSpecifiedDocumentContextParameter/ram:ID", :String) do
+                    inv.specification_id = it
+                  end
                 end
                 r.with_node("rsm:ExchangedDocument") do
                   r.parse("ram:ID", :String) { inv.invoice_number = it }

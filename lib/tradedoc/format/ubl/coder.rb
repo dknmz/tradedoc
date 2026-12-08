@@ -1,6 +1,8 @@
 module Tradedoc
   module Format
-    module Coder
+    module UBL
+      module Coder
+      end
     end
   end
 end
@@ -14,6 +16,7 @@ require_relative "coder/document_reference"
 require_relative "coder/exchange_rate"
 require_relative "coder/financial_account"
 require_relative "coder/financial_institution"
+require_relative "coder/identifier"
 require_relative "coder/invoice"
 require_relative "coder/invoice_line"
 require_relative "coder/monetary_total"
@@ -21,6 +24,7 @@ require_relative "coder/money"
 require_relative "coder/payment_means"
 require_relative "coder/period"
 require_relative "coder/product"
+require_relative "coder/quantity"
 require_relative "coder/remittance_advice"
 require_relative "coder/string"
 require_relative "coder/tax_breakdown"

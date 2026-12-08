@@ -34,6 +34,10 @@ module Tradedoc
       # The standard seen for EU invoice is `urn:cen.eu:en16931:2017`
       has :specification_id, String
 
+      # [BT-23]
+      # For Peppol this is always `urn:fdc:peppol.eu:2017:poacc:billing:01:1.0`
+      has :business_process_id, String
+
       # [BG-5]
       has :invoice_period, Period
 

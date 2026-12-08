@@ -1,9 +1,22 @@
 [Unreleased]
 ------------
 
+### Added
+
+* Handling invoice business process and specification IDs. Required for Peppol.
+* Handling trade party electronic address. Required for Peppol.
+
 ### Changed
 
+* Quantity is now its own object that includes the unit code which is required
+  to generate a valid document.
 * Complete list of national clearing systems supported by both CII and UBL
+
+### Fixed
+
+* UBL invoices: parsing the `specification_id` (`CustomizationID`)
+* UBL: setting the name on the legal entity.
+  This is required, but for simplicity, use the same as the party name.
 
 [0.2.0] - 2026-09-30
 --------------------
