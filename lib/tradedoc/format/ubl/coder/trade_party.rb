@@ -12,6 +12,7 @@ module Tradedoc
 
           def self.dump(w, obj, as: "Party")
             w.add(as) do
+              w.render(obj.electronic_address, as: "cbc:EndpointID")
               w.add("cac:PartyName") do
                 w.add("cbc:Name", obj.name)
               end
@@ -38,6 +39,7 @@ module Tradedoc
             obj = ruby_type.new
 
             r.with_node("cac:Party") do
+              r.parse("cbc:EndpointID", :Identifier) { obj.electronic_address = it }
               r.with_node("cac:PartyName") do
                 r.parse("cbc:Name", :String) { obj.name = it }
               end

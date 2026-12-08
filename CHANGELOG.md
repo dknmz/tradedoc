@@ -1,6 +1,11 @@
 [Unreleased]
 ------------
 
+### Added
+
+* Handling invoice business process and specification IDs. Required for Peppol.
+* Handling trade party electronic address. Required for Peppol.
+
 ### Changed
 
 * Quantity is now its own object that includes the unit code which is required

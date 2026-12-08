@@ -3,6 +3,8 @@ RSpec.describe(Tradedoc::Model::Invoice) do
 
   let(:comprehensive_model) do
     Tradedoc::Model::Invoice.new(
+      specification_id: "urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0",
+      business_process_id: "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0",
       invoice_number: "INV-260824-40000",
       issue_date: Date.new(2026, 8, 24),
       invoice_type_code: "380",
@@ -10,7 +12,6 @@ RSpec.describe(Tradedoc::Model::Invoice) do
       due_date: Date.new(2026, 9, 30),
       purchase_order_number: "PO-12345",
       note: "Please pay promptly",
-      specification_id: "urn:cen.eu:en16931:2017",
       invoice_period: {
         start_date: Date.new(2026, 7, 1),
         end_date: Date.new(2026, 7, 31)
@@ -24,6 +25,10 @@ RSpec.describe(Tradedoc::Model::Invoice) do
           city: "Copenhagen",
           postal_code: "2300",
           lines: ["Ørestads Boulevard 43F"]
+        },
+        electronic_address: {
+          id: "1111111122",
+          scheme: "9945"
         }
       },
       supplier: {
@@ -35,6 +40,10 @@ RSpec.describe(Tradedoc::Model::Invoice) do
           city: "Hamburg",
           postal_code: "20251",
           lines: ["Eppendorfer Landstraße 24"]
+        },
+        electronic_address: {
+          id: "1111111133",
+          scheme: "9945"
         }
       },
       payment_means: [
