@@ -26,6 +26,7 @@ module Tradedoc
               end
               w.render(obj.legal_registration_id) do |id|
                 w.add("cac:PartyLegalEntity") do
+                  w.render(obj.name, as: "cbc:RegistrationName")
                   w.add("cbc:CompanyID", id)
                 end
               end

@@ -10,6 +10,8 @@
 ### Fixed
 
 * UBL invoices: parsing the `specification_id` (`CustomizationID`)
+* UBL: setting the name on the legal entity.
+  This is required, but for simplicity, use the same as the party name.
 
 [0.2.0] - 2026-09-30
 --------------------
