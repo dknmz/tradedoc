@@ -18,12 +18,24 @@ RSpec.describe(Tradedoc::Model::Invoice) do
       buyer: {
         name: "Purchasing Corp.",
         vat_number: "DK00001",
-        legal_registration_id: "00001"
+        legal_registration_id: "00001",
+        address: {
+          country: {iso_code: "DK"},
+          city: "Copenhagen",
+          postal_code: "2300",
+          lines: ["Ørestads Boulevard 43F"]
+        }
       },
       supplier: {
         name: "Acme GmbH",
         vat_number: "DE00002",
-        legal_registration_id: "X/00002"
+        legal_registration_id: "X/00002",
+        address: {
+          country: {iso_code: "DE"},
+          city: "Hamburg",
+          postal_code: "20251",
+          lines: ["Eppendorfer Landstraße 24"]
+        }
       },
       payment_means: [
         {
@@ -41,7 +53,41 @@ RSpec.describe(Tradedoc::Model::Invoice) do
             }
           }
         }
-      ]
+      ],
+      lines: [
+        {
+          id: "1",
+          product: {
+            name: "ACME Anvil",
+            description: "500kg anvil",
+            seller_assigned_id: "ANV500",
+            tax_category: {code: "S", tax_scheme: "VAT", rate_percent: 23.0}
+          },
+          invoiced_quantity: 1,
+          price: {
+            gross: Money.new(2438_21, "EUR"),
+            net: Money.new(2438_21, "EUR"),
+            base_quantity: 1.0
+          },
+          total_excluding_tax: Money.new(2438_21, "EUR")
+        }
+      ],
+      monetary_total: {
+        line_items_tax_exclusive: Money.new(2438_21, "EUR"),
+        tax_exclusive: Money.new(2438_21, "EUR"),
+        tax_inclusive: Money.new(2999_00, "EUR"),
+        payable: Money.new(2999_00, "EUR"),
+        tax_breakdown: {
+          total_tax: Money.new(560_79, "EUR"),
+          subtotals: [
+            {
+              taxable_amount: Money.new(2438_21, "EUR"),
+              tax_amount: Money.new(560_79, "EUR"),
+              tax_category: {code: "S", tax_scheme: "VAT", rate_percent: 23.0}
+            }
+          ]
+        }
+      }
     )
   end
 
