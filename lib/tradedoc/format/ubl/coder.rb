@@ -1,6 +1,8 @@
 module Tradedoc
   module Format
-    module Coder
+    module UBL
+      module Coder
+      end
     end
   end
 end
