@@ -86,12 +86,17 @@ module Tradedoc
           in ^proper_type | nil => as_is
             as_is
           in other
-            if proper_type < Base
+            if proper_type < Base && other.is_a?(Hash)
               proper_type.new(**other)
             elsif proper_type.respond_to?(:parse)
               proper_type.parse(other)
-            else
+            elsif proper_type.respond_to?(:new)
               proper_type.new(other)
+            elsif (m = Kernel.method(:"#{proper_type}"))
+              # uncommon constructors like `BigDecimal("1.2")` or `Integer("1")`
+              m.call(other)
+            else
+              raise "don't know how to coerce #{other.class} to #{proper_type}"
             end
           end
         end
