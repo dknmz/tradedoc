@@ -48,6 +48,11 @@ Bug reports and pull requests are welcome on GitHub at https://github.com/dknmz/
 
 * XSD: https://unece.org/trade/uncefact/mainstandards
 
+## Ruby support
+
+This library will only support Ruby versions currently in
+[active support status](https://endoflife.date/ruby).
+
 ## License
 
 The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
