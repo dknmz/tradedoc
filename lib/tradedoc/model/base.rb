@@ -15,7 +15,11 @@ module Tradedoc
     #     has_many :lines, Line
     #   end
     class Base
-      Element = Data.define(:name, :type, :many)
+      Element = Data.define(:name, :type, :many) do
+        def ivar_name
+          :"@#{name}"
+        end
+      end
 
       module Serialization
         def dump(to_format)
@@ -30,9 +34,8 @@ module Tradedoc
         end
 
         def has(name, type)
-          def_element(name, type, false)
-
-          ivar_name = :"@#{name}"
+          el = def_element(name, type, false)
+          ivar_name = el.ivar_name
 
           define_method(name) { instance_variable_get(ivar_name) }
 
@@ -42,18 +45,11 @@ module Tradedoc
           end
         end
 
-        def has_many(name, type, default: -> { [] })
-          def_element(name, type, true)
+        def has_many(name, type)
+          el = def_element(name, type, true)
+          ivar_name = el.ivar_name
 
-          ivar_name = :"@#{name}"
-
-          define_method(name) do
-            unless instance_variable_defined?(ivar_name)
-              instance_variable_set(ivar_name, default.call)
-            end
-
-            instance_variable_get(ivar_name)
-          end
+          define_method(name) { instance_variable_get(ivar_name) }
 
           define_method("#{name}=") do |values|
             unless values in Enumerable
@@ -124,6 +120,7 @@ module Tradedoc
       end
 
       def initialize(**attrs)
+        initialize_defaults!
         attrs.each { |key, value| self[key] = value }
       end
 
@@ -190,6 +187,18 @@ module Tradedoc
 
       def deconstruct_keys(keys)
         to_h.slice(*keys)
+      end
+
+      private
+
+      def initialize_defaults!
+        self.class.elements.each do |key, el|
+          # For collections, initialize them to an empty array so that operations
+          # like `push` and `each` can be immediately run against them.
+          if el.many
+            self[key] = []
+          end
+        end
       end
 
       # Raise an error if the given element isn't defined on this model.
