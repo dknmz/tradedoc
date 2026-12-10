@@ -149,6 +149,8 @@ module Tradedoc
 
       def to_h
         self.class.elements.keys.each_with_object({}) do |k, h|
+          next unless value_defined?(k)
+
           h[k] = case self[k]
           in nil
             nil
@@ -186,7 +188,7 @@ module Tradedoc
       end
 
       def deconstruct_keys(keys)
-        to_h.slice(*keys)
+        self.class.elements.keys.intersection(keys).to_h { |key| [key, self[key]] }
       end
 
       private
@@ -199,6 +201,11 @@ module Tradedoc
             self[key] = []
           end
         end
+      end
+
+      def value_defined?(attr)
+        ivar_name = self.class.element(attr).ivar_name
+        instance_variable_defined?(ivar_name)
       end
 
       # Raise an error if the given element isn't defined on this model.
