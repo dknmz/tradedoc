@@ -43,12 +43,12 @@ module Tradedoc
               end
               w.render(obj.supplier) do |supplier|
                 w.add("cac:AccountingSupplierParty") do
-                  w.render(supplier, as: "cac:Party")
+                  w.render(supplier)
                 end
               end
               w.render(obj.buyer) do |buyer|
                 w.add("cac:AccountingCustomerParty") do
-                  w.render(buyer, as: "cac:Party")
+                  w.render(buyer)
                 end
               end
               w.render(obj.monetary_total&.tax_breakdown)

@@ -27,7 +27,6 @@ module Tradedoc
 
       # [BT-22]
       has :note, String
-      has :payment_means, PaymentMeans
 
       # [BT-24]
       # Identifier for the set of rules, content, conformity, etc.
