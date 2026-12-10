@@ -60,6 +60,10 @@ module Tradedoc
           end
 
           define_method("#{name}=") do |values|
+            unless values in Enumerable
+              raise ArgumentError, "type '#{values.class}' is not Enumerable"
+            end
+
             value_to_write = values.map { |value| self.class.coerce_for(name, value) }
             instance_variable_set(ivar_name, value_to_write)
           end
@@ -103,7 +107,12 @@ module Tradedoc
 
         private
 
+        # Define an element and return its instance variable storage name
         def def_element(name, type, many)
+          if elements.key?(name)
+            raise ArgumentError, "attribute '#{name}' is already defined on #{self}"
+          end
+
           elements[name] = Element.new(name:, type:, many:)
         end
       end
