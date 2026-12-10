@@ -24,10 +24,6 @@ module Tradedoc
         end
       end
 
-      def initialize(**attrs)
-        attrs.each { |key, value| public_send(:"#{key}=", value) }
-      end
-
       class << self
         def is_document
           include(Serialization)
@@ -78,6 +74,16 @@ module Tradedoc
           @elements ||= {}
         end
 
+        # Get the element metadata for the given attribute name
+        #
+        # @param name [String | Symbol]
+        # @return [Element]
+        def element(name)
+          elements.fetch(name.to_sym)
+        rescue KeyError
+          raise Error, "'#{name}' is not an attribute on #{self}"
+        end
+
         def inherit_elements(other)
           @elements ||= {}
           @elements = @elements.merge(other)
@@ -117,13 +123,36 @@ module Tradedoc
         end
       end
 
+      def initialize(**attrs)
+        attrs.each { |key, value| self[key] = value }
+      end
+
+      # Get an attribute value by name.
+      #
+      # @param attr [String | Symbol]
+      def [](attr)
+        ensure_element!(attr)
+
+        public_send(attr)
+      end
+
+      # Set an attribute value by name.
+      #
+      # @param attr [String | Symbol]
+      # @param value [Object]
+      def []=(attr, value)
+        ensure_element!(attr)
+
+        public_send("#{attr}=", value)
+      end
+
       def merge(other)
         to_h.deep_merge(other.to_h)
       end
 
       def to_h
         self.class.elements.keys.each_with_object({}) do |k, h|
-          h[k] = case send(k)
+          h[k] = case self[k]
           in nil
             nil
           in Array => arr
@@ -161,6 +190,11 @@ module Tradedoc
 
       def deconstruct_keys(keys)
         to_h.slice(*keys)
+      end
+
+      # Raise an error if the given element isn't defined on this model.
+      def ensure_element!(name)
+        _ = self.class.element(name)
       end
     end
   end
