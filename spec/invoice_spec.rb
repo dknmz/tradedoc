@@ -259,6 +259,18 @@ RSpec.describe(Tradedoc::Model::Invoice) do
         expect(parsed.invoice_number).to(eq("INV-2026-08-1928"))
       end
     end
+
+    describe "validating with Schematron", skip: "not yet valid" do
+      let(:generated_xmldoc) { comprehensive_model.dump(:cii) }
+
+      it "generates a valid EN16931 document", schematron: "cii/EN16931-CII.xsl" do
+        expect(generated_xmldoc).to(be_valid)
+      end
+
+      it "generates a valid Peppol document", schematron: "cii/PEPPOL-EN16931-CII.xsl" do
+        expect(generated_xmldoc).to(be_valid)
+      end
+    end
   end
 
   describe "FacturaE" do
@@ -312,6 +324,18 @@ RSpec.describe(Tradedoc::Model::Invoice) do
       expect(parsed).to(be_a(described_class))
 
       validate_schema(parsed.dump(:ubl), "spec/format/ubl/xsd/maindoc/UBL-Invoice-2.4.xsd")
+    end
+
+    describe "validation with Schematron" do
+      let(:generated_xmldoc) { comprehensive_model.dump(:ubl) }
+
+      it "generates a valid EN16931 document", schematron: "ubl/EN16931-UBL" do
+        expect(generated_xmldoc).to(be_valid)
+      end
+
+      it "generates a valid Peppol document", schematron: "ubl/PEPPOL-EN16931-UBL" do
+        expect(generated_xmldoc).to(be_valid)
+      end
     end
   end
 

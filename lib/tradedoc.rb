@@ -17,6 +17,8 @@ require_relative "tradedoc/code"
 require_relative "tradedoc/format"
 require_relative "tradedoc/model"
 
+require_relative "tradedoc/schematron"
+
 module Tradedoc
   # List of formats supports for reading and writing documents
   #
