@@ -195,10 +195,14 @@ module Tradedoc
 
       def initialize_defaults!
         self.class.elements.each do |key, el|
-          # For collections, initialize them to an empty array so that operations
-          # like `push` and `each` can be immediately run against them.
+          # We want to initialize collections and model objects so they can be
+          # used directly by parsers and callers without having to manually
+          # initialize them. e.g. be able to do `MyModel.new.lines.push(1)` or
+          # `MyModel.new.contact.email = "user@example.com"`
           if el.many
             self[key] = []
+          elsif el.type < Base
+            self[key] = el.type.new
           end
         end
       end

@@ -30,7 +30,6 @@ module Tradedoc
 
           def self.parse(r)
             ruby_type.new.tap do |obj|
-              obj.subdivision = {}
               r.parse("ram:PostcodeCode", :String) { obj.postal_code = it }
               r.parse("ram:StreetName", :String) { obj.street_name = it }
               r.parse("ram:CityName", :String) { obj.city = it }

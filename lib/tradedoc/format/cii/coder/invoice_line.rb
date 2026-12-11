@@ -48,15 +48,14 @@ module Tradedoc
 
           def self.parse(r, default_currency: nil)
             line = ruby_type.new
-            price = Model::Price.new
 
             r.parse("ram:AssociatedDocumentLineDocument/ram:LineID", :String) { line.id = it }
             r.with_node("ram:SpecifiedLineTradeAgreement") do
               r.with_node("ram:GrossPriceProductTradePrice") do
-                r.parse("ram:ChargeAmount", :Money, default_currency:) { price.gross = it }
+                r.parse("ram:ChargeAmount", :Money, default_currency:) { line.price.gross = it }
               end
               r.with_node("ram:NetPriceProductTradePrice") do
-                r.parse("ram:ChargeAmount", :Money, default_currency:) { price.net = it }
+                r.parse("ram:ChargeAmount", :Money, default_currency:) { line.price.net = it }
               end
             end
             r.with_node("ram:SpecifiedTradeProduct") do
@@ -76,8 +75,6 @@ module Tradedoc
                 r.parse("ram:LineTotalAmount", :Money, default_currency:) { line.total_excluding_tax = it }
               end
             end
-
-            line.price = price
 
             line
           end
