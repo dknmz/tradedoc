@@ -107,6 +107,19 @@ module Tradedoc
           end
         end
 
+        def empty?(value)
+          case value
+          in nil
+            true
+          in Array => arr
+            arr.empty? || arr.all? { empty?(it) }
+          in object if object.respond_to?(:empty?)
+            object.empty?
+          in other
+            false
+          end
+        end
+
         private
 
         # Define an element and return its instance variable storage name
@@ -149,11 +162,11 @@ module Tradedoc
 
       def to_h
         self.class.elements.keys.each_with_object({}) do |k, h|
-          next unless value_defined?(k)
+          value = self[k]
+
+          next if self.class.empty?(value)
 
           h[k] = case self[k]
-          in nil
-            nil
           in Array => arr
             arr.map do |item|
               item.respond_to?(:to_h) ? item.to_h : item
@@ -164,6 +177,10 @@ module Tradedoc
             other
           end
         end
+      end
+
+      def empty?
+        self.class.elements.keys.all? { self.class.empty?(self[it]) }
       end
 
       def ==(other)
