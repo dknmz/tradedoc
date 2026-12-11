@@ -19,8 +19,6 @@ module Tradedoc
 
           def self.parse(r, default_currency: nil)
             ruby_type.new.tap do |obj|
-              obj.tax_category ||= Model::TaxCategory.new
-
               r.parse("ram:CalculatedAmount", :Money, default_currency:) { obj.tax_amount = it }
               r.parse("ram:TypeCode", :String) { obj.tax_category.tax_scheme = it }
               r.parse("ram:BasisAmount", :Money, default_currency:) { obj.taxable_amount = it }
