@@ -22,7 +22,6 @@ module Tradedoc
               r.parse("ram:LineTotalAmount", :Money, **opts) { mt.line_items_tax_exclusive = it }
               r.parse("ram:TaxBasisTotalAmount", :Money, **opts) { mt.tax_exclusive = it }
               r.parse("ram:TaxTotalAmount", :Money, **opts) do
-                mt.tax_breakdown ||= Model::TaxBreakdown.new
                 mt.tax_breakdown.total_tax = it
               end
               r.parse("ram:GrandTotalAmount", :Money, **opts) { mt.tax_inclusive = it }

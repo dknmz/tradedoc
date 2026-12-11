@@ -41,6 +41,10 @@ module Tradedoc
       def render(obj, coder_ref = nil, **opts)
         return if obj.nil?
 
+        if obj.respond_to?(:empty?) && obj.empty?
+          return
+        end
+
         if coder_ref && block_given?
           raise ArgumentError, "provide a coder or a block, but not both"
         end

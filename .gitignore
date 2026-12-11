@@ -6,6 +6,7 @@
 /pkg/
 /spec/reports/
 /tmp/
+/vendor/schematron/
 
 # rspec failure tracking
 .rspec_status
