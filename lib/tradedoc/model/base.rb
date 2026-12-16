@@ -19,6 +19,14 @@ module Tradedoc
         def ivar_name
           :"@#{name}"
         end
+
+        def many?
+          many
+        end
+
+        def collection?
+          many?
+        end
       end
 
       module Serialization
