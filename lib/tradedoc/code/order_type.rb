@@ -2,6 +2,10 @@ module Tradedoc
   module Code
     class OrderType
       class << self
+        def all
+          @values.values
+        end
+
         def get(input)
           case input
           in String => uncl_id if uncl_id.match?(/\A[0-9]{3}\z/)
@@ -46,6 +50,10 @@ module Tradedoc
         @id = id
         @uncl_id = uncl_id
       end
+
+      def key = id
+
+      def value = uncl_id
 
       # Subset of UNCL1001 codes supported by Peppol
       # https://docs.peppol.eu/poacc/upgrade-3/codelist/UNCL1001_T01/

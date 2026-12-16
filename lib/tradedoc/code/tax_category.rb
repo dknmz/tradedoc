@@ -4,6 +4,10 @@ module Tradedoc
     # https://unece.org/fileadmin/DAM/trade/untdid/d16b/tred/tred5305.htm
     class TaxCategory
       class << self
+        def all
+          @values.values
+        end
+
         def get(input)
           case input
           in String => edifact_id if edifact_id.match?(/^[A-Z]{1,2}$/)
@@ -41,6 +45,10 @@ module Tradedoc
         @id = id
         @edifact_id = edifact_id
       end
+
+      def key = id
+
+      def value = edifact_id
 
       def to_h
         {id:, edifact_id:}
