@@ -48,6 +48,80 @@ Bug reports and pull requests are welcome on GitHub at https://github.com/dknmz/
 
 * XSD: https://unece.org/trade/uncefact/mainstandards
 
+## Content validation
+
+Schematron is an ISO standard language to define a list of rules to validate
+the content of a file. A basic rule might check the length of a string. A more
+advanced rule may check that numeric value of one node is the sum of other nodes.
+
+These rules thus validate the *content* of documents rather than the schema.
+
+Running these validations requires a library that supports XPath 2.0 and XSLT 2.0.
+Ruby's Nokogiri relies on `libxml2`, `libxslt`, and `libexslt` and these don't
+support XPath 2.0.
+
+The typical way to run Schematron validation is to:
+1. Take a `.sch` rules file from a vendor
+2. Transpile this to a `.xsl` stylesheet using [SchXslt2]
+3. Generate a report by transforming an XML file with the `.xsl` sheet
+
+This library ships with a small Ruby library and Bash script to do these tasks,
+but actually running them requires installing `SaxonC-HE` and its binaries
+for your platform, so they're not shipped with this gem.
+
+[SaxonC-HE]: https://www.saxonica.com/html/download/c.html
+[SchXslt2]: https://codeberg.org/SchXslt/schxslt2
+
+To do Schematron validation in an app, you need the following:
+1. SaxonC-HE and schxslt2 available in a directory e.g. `vendor/schematron`.
+3. Schematron rules transpiled to XSL stylesheets
+
+Quick first-time setup:
+1. Run `bin/schematron setup`
+2. Download rules files and place them in `vendor/schematron/rules`
+3. Transpile the rules with `bin/schematron transpile`
+
+When complete, your directory structure should look similar to this:
+
+```
+vendor/schematron/
+├── rules
+│   ├── cii
+│   │   ├── EN16931-CII.sch
+│   │   ├── EN16931-CII.xsl
+│   │   ├── PEPPOL-EN16931-CII.sch
+│   │   └── PEPPOL-EN16931-CII.xsl
+│   ├── Makefile
+│   └── ubl
+│       ├── EN16931-UBL.sch
+│       ├── EN16931-UBL.xsl
+│       ├── PEPPOLBIS-T01.sch
+│       ├── PEPPOLBIS-T01.xsl
+│       ├── PEPPOL-EN16931-UBL.sch
+│       └── PEPPOL-EN16931-UBL.xsl
+├── SaxonCHE-linux-x86_64-13-1-1
+│   ├── README.md
+│   ├── SaxonCCoreHE
+│   │   └── lib
+│   │       ├── libsaxonc-core-he.so -> libsaxonc-core-he.so.13
+│   │       ├── libsaxonc-core-he.so.13 -> libsaxonc-core-he.so.13.1.1
+│   │       └── libsaxonc-core-he.so.13.1.1
+│   └── SaxonCHE
+│       ├── bin
+│       │   ├── Query
+│       │   └── Transform
+│       └── lib
+│           ├── libsaxonc-he.so -> libsaxonc-he.so.13
+│           ├── libsaxonc-he.so.13 -> libsaxonc-he.so.13.1.1
+│           └── libsaxonc-he.so.13.1.1
+└── schxslt2-1.11.4.xsl
+```
+
+### Schematron rule sources:
+
+* PEPPOL: https://docs.peppol.eu/poacc/upgrade-3/
+* EN-16931: https://github.com/ConnectingEurope/eInvoicing-EN16931
+
 ## Ruby support
 
 This library will only support Ruby versions currently in
