@@ -4,18 +4,28 @@ module Tradedoc
     # The price of the invoiced item, including the net price, base quantity,
     # and any price discount from the gross price.
     class Price < Base
-      # [BT-146] gross - discount
-      has :net, Money
+      # [BT-146]
+      has :net, Money, description: "Gross amount less any discounts"
 
-      # [BT-147] Discount applied to the gross to arrive at the net
-      has :discount, Money
+      # [BT-147]
+      has :discount, Money, description: "Discount applied to the gross. Included in net calculation."
 
-      # [BT-148] Price before any discounts
-      has :gross, Money
+      # [BT-148]
+      has :gross, Money, description: "Price before any discounts"
 
-      # [BT-149] The quantity to which the price applies
-      #   (e.g. price per 100 units). Defaults to 1 if not specified.
-      has :base_quantity, Quantity
+      # [BT-149]
+      has :base_quantity, Quantity, description: <<~MD
+        The quantity to which the price applies.
+
+        This is often just "1" or "per unit".
+
+        In cases where the the cost per individual item is tiny and
+        buyers tend to buy many at once, suppliers may quote the price for
+        a batch size e.g. per 100 or 1000 units.
+
+        The unit itself may differ for consumable, e.g. "per metre" or "per foot"
+        for network cables, or "per litre" for paint, etc.
+      MD
     end
   end
 end

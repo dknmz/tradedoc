@@ -8,9 +8,13 @@ module Tradedoc
       has :name, String
 
       # [BT-154]
-      has :description, String
+      has :description, String, description: <<~MD
+        An optional and more detailed description than the name.
+      MD
 
-      has :seller_assigned_id, String
+      has :seller_assigned_id, String, description: <<~MD
+        An ID assigned by the seller such as their product code, SKU, part number
+      MD
 
       has :tax_category, TaxCategory
     end
