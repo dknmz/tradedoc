@@ -76,7 +76,7 @@ RSpec.describe(Tradedoc::Model::Invoice) do
           price: {
             gross: Money.new(2438_21, "EUR"),
             net: Money.new(2438_21, "EUR"),
-            base_quantity: 1.0
+            base_quantity: {amount: 1.0, unit_code: "C62"}
           },
           total_excluding_tax: Money.new(2438_21, "EUR")
         }

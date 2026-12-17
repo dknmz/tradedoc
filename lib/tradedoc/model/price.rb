@@ -16,6 +16,7 @@ module Tradedoc
       # [BT-149] The quantity to which the price applies
       #   (e.g. price per 100 units). Defaults to 1 if not specified.
       has :base_quantity, BigDecimal
+      has :base_quantity, Quantity
     end
   end
 end

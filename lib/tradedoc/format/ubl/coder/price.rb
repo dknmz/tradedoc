@@ -17,7 +17,7 @@ module Tradedoc
           def self.parse(r)
             ruby_type.new.tap do |price|
               r.parse("cbc:PriceAmount", :Money) { price.net = it }
-              r.parse("cbc:BaseQuantity", :BigDecimal) { price.base_quantity = it }
+              r.parse("cbc:BaseQuantity", :Quantity) { price.base_quantity = it }
             end
           end
         end

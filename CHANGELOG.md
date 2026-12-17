@@ -14,6 +14,8 @@
   when parsing fails.
 * Quantity is now its own object that includes the unit code which is required
   to generate a valid document.
+* The `base_quantity` attribute on `Price` has been changed from a plain decimal
+  to a `Quantity` object.
 * Complete list of national clearing systems supported by both CII and UBL
 * Trying to assign a non-enumerable value to a collection will raise an `ArgumentError`.
 * Calling `#to_h` on models no longer includes keys/attributes that were never
