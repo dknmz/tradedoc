@@ -15,7 +15,7 @@ module Tradedoc
     #     has_many :lines, Line
     #   end
     class Base
-      Element = Data.define(:name, :type, :many) do
+      Element = Data.define(:name, :type, :many, :description) do
         def ivar_name
           :"@#{name}"
         end
@@ -41,8 +41,8 @@ module Tradedoc
           include(Serialization)
         end
 
-        def has(name, type)
-          el = def_element(name, type, false)
+        def has(name, type, description: nil)
+          el = def_element(name, type, false, description:)
           ivar_name = el.ivar_name
 
           define_method(name) { instance_variable_get(ivar_name) }
@@ -53,8 +53,8 @@ module Tradedoc
           end
         end
 
-        def has_many(name, type)
-          el = def_element(name, type, true)
+        def has_many(name, type, description: nil)
+          el = def_element(name, type, true, description:)
           ivar_name = el.ivar_name
 
           define_method(name) { instance_variable_get(ivar_name) }
@@ -131,12 +131,14 @@ module Tradedoc
         private
 
         # Define an element and return its instance variable storage name
-        def def_element(name, type, many)
+        def def_element(name, type, many, description: nil)
           if elements.key?(name)
             raise ArgumentError, "attribute '#{name}' is already defined on #{self}"
           end
 
-          elements[name] = Element.new(name:, type:, many:)
+          description = description&.strip
+
+          elements[name] = Element.new(name:, type:, many:, description:)
         end
       end
 

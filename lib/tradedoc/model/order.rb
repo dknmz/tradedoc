@@ -10,16 +10,24 @@ module Tradedoc
       has :note, String
       has :currency_code, String
 
-      has :specification_id, String
+      has :specification_id, String, description: <<~MD
+        For Peppol, this is always `urn:fdc:peppol.eu:poacc:trns:order:3`
+      MD
+
       has :business_process_id, String
 
-      has :order_type_code, Code::OrderType
+      has :order_type_code, Code::OrderType, description: <<~MD
+        Orders are typically a `220` "Order", but there are other types
+        such as a blanket order, consignment, cross-docking, etc.
+      MD
 
-      # An identifier of a referenced sales order, issued by the supplier
-      has :sales_order_id, String
+      has :sales_order_id, String, description: <<~MD
+        An identifier of a referenced sales order, issued by the supplier
+      MD
 
-      # Reference to the quote which is the basis for this order
-      has :quote_id, String
+      has :quote_id, String, description: <<~MD
+        Reference to the quote which is the basis for this order
+      MD
 
       has :order_id, String
 
@@ -29,8 +37,9 @@ module Tradedoc
 
       has :supplier, TradeParty
 
-      # The person or org. unit that initiates the order
-      has :originator, TradeParty
+      has :originator, TradeParty, description: <<~MD
+        The person or org. unit that initiates the order
+      MD
 
       has :delivery, Delivery
 
