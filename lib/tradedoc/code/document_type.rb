@@ -5,6 +5,10 @@ module Tradedoc
     # gnarly and verbose mapping when generating and parsing documents.
     class DocumentType
       class << self
+        def all
+          @values.values
+        end
+
         def get(input)
           case input
           in String => cefact_id if cefact_id.match?(/^\d{3}/)
@@ -51,6 +55,10 @@ module Tradedoc
         @cefact_id = cefact_id
         @label = label || id.to_s.tr("_", " ").capitalize
       end
+
+      def key = id
+
+      def value = cefact_id
 
       def to_h
         {id:, cefact_id:, label:}

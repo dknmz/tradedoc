@@ -43,5 +43,37 @@ RSpec.describe Tradedoc do
         expect(result).to(be_a(Tradedoc::Model::RemittanceAdvice))
       end
     end
+
+    context "with an empty string" do
+      let(:source) { "" }
+
+      it "raises an error" do
+        expect { result }.to(raise_error(Tradedoc::EmptyDocumentError))
+      end
+    end
+
+    context "with an empty document" do
+      let(:source) { "</>" }
+
+      it "raises an error" do
+        expect { result }.to(raise_error(Tradedoc::EmptyDocumentError))
+      end
+    end
+
+    context "with nil" do
+      let(:source) { nil }
+
+      it "raises an error" do
+        expect { result }.to(raise_error(Tradedoc::EmptyDocumentError))
+      end
+    end
+
+    context "with an unknown document" do
+      let(:source) { "<root/>" }
+
+      it "raises an error" do
+        expect { result }.to(raise_error(Tradedoc::UnknownDocumentError))
+      end
+    end
   end
 end

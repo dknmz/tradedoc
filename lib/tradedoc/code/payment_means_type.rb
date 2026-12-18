@@ -2,6 +2,10 @@ module Tradedoc
   module Code
     class PaymentMeansType
       class << self
+        def all
+          @values.values
+        end
+
         def get(input)
           case input
           in String => code
@@ -25,6 +29,8 @@ module Tradedoc
           get!(input)
         end
 
+        private
+
         def register(code, id, label: nil)
           @values ||= {}
           if @values.key?(id)
@@ -46,6 +52,10 @@ module Tradedoc
         @code = code
         @label = label || id.to_s.tr("_", " ").capitalize
       end
+
+      def key = id
+
+      def value = code
 
       def to_h
         {id:, code:, label:}
