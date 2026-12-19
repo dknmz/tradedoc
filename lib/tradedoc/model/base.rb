@@ -19,6 +19,14 @@ module Tradedoc
         def ivar_name
           :"@#{name}"
         end
+
+        def many?
+          many
+        end
+
+        def collection?
+          many?
+        end
       end
 
       module Serialization
@@ -107,6 +115,19 @@ module Tradedoc
           end
         end
 
+        def empty?(value)
+          case value
+          in nil
+            true
+          in Array => arr
+            arr.empty? || arr.all? { empty?(it) }
+          in object if object.respond_to?(:empty?)
+            object.empty?
+          in other
+            false
+          end
+        end
+
         private
 
         # Define an element and return its instance variable storage name
@@ -149,11 +170,11 @@ module Tradedoc
 
       def to_h
         self.class.elements.keys.each_with_object({}) do |k, h|
-          next unless value_defined?(k)
+          value = self[k]
+
+          next if self.class.empty?(value)
 
           h[k] = case self[k]
-          in nil
-            nil
           in Array => arr
             arr.map do |item|
               item.respond_to?(:to_h) ? item.to_h : item
@@ -164,6 +185,10 @@ module Tradedoc
             other
           end
         end
+      end
+
+      def empty?
+        self.class.elements.keys.all? { self.class.empty?(self[it]) }
       end
 
       def ==(other)
@@ -195,10 +220,14 @@ module Tradedoc
 
       def initialize_defaults!
         self.class.elements.each do |key, el|
-          # For collections, initialize them to an empty array so that operations
-          # like `push` and `each` can be immediately run against them.
-          if el.many
+          # We want to initialize collections and model objects so they can be
+          # used directly by parsers and callers without having to manually
+          # initialize them. e.g. be able to do `MyModel.new.lines.push(1)` or
+          # `MyModel.new.contact.email = "user@example.com"`
+          if el.collection?
             self[key] = []
+          elsif el.type < Base
+            self[key] = el.type.new
           end
         end
       end
@@ -211,6 +240,16 @@ module Tradedoc
       # Raise an error if the given element isn't defined on this model.
       def ensure_element!(name)
         _ = self.class.element(name)
+      end
+
+      # Ruby 4.0 features to list which vars should be included in an inspection.
+      # Avoid inspecting all the initialized-but-empty models and collections.
+      def instance_variables_to_inspect
+        self.class.elements.keys.filter_map do |key|
+          next if self.class.empty?(self[key])
+
+          :"@#{key}"
+        end
       end
     end
   end
