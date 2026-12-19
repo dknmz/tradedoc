@@ -6,6 +6,9 @@ require "money"
 
 module Tradedoc
   Error = Class.new(StandardError)
+  ParseError = Class.new(Error)
+  EmptyDocumentError = Class.new(ParseError)
+  UnknownDocumentError = Class.new(ParseError)
 end
 
 # no dependencies
@@ -60,15 +63,24 @@ module Tradedoc
   # Given an XML document or XML string, detect the format, document type, and
   # parse it into a model.
   #
-  # Returns `nil` when the format or document type isn't supported.
+  # When the source can't be parsed, an error is raised indicating the reason.
   #
   # @param source [Nokogiri::XML::Document | String]
-  # @return [Object | nil]
+  # @return [Object]
   def self.parse(source)
     xml = xml_from(source)
-    if detect(xml) in [fmt, coder]
-      fmt.parse(xml, coder:)
+
+    # Nokogiri will parse invalid XML into an `Document` with no children
+    # e.g. `Nokogiri.parse("foo").to_xml => `<?xml version="1.0"?>\n"
+    if xml.children.none?
+      raise EmptyDocumentError, "Invalid or empty XML document"
     end
+
+    if detect(xml) in [fmt, coder]
+      return fmt.parse(xml, coder:)
+    end
+
+    raise UnknownDocumentError, "Could not find a matching format or coder."
   end
 
   # Get a format by a flexible source selector
@@ -93,6 +105,8 @@ module Tradedoc
       doc
     in String => str
       Nokogiri::XML.parse(str)
+    in nil
+      Nokogiri::XML::Document.new
     end
   end
 end

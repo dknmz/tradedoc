@@ -8,6 +8,8 @@
 
 ### Changed
 
+* `Tradedoc.parse` now raises a `Tradedoc::ParseError` instead of returning `nil`
+  when parsing fails.
 * Quantity is now its own object that includes the unit code which is required
   to generate a valid document.
 * Complete list of national clearing systems supported by both CII and UBL
