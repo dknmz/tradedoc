@@ -5,6 +5,8 @@
 
 * Handling invoice business process and specification IDs. Required for Peppol.
 * Handling trade party electronic address. Required for Peppol.
+* New **ActiveRecord** integration with `has_tradedoc` macro on XML or string fields
+  to read/write documents as Tradedoc models.
 
 ### Changed
 
