@@ -28,6 +28,10 @@ module Tradedoc
         to_h.hash
       end
 
+      def key = label
+
+      def value = iso_code
+
       def ==(other)
         case other
         in NationalClearingSystem => t

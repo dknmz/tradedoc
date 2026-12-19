@@ -19,13 +19,7 @@ module Tradedoc
               end
 
               w.render(obj.product)
-
-              w.render(obj.price) do |price|
-                w.add("cac:Price") do
-                  w.render(price.net, as: "PriceAmount")
-                  w.render(price.base_quantity, as: "cbc:BaseQuantity")
-                end
-              end
+              w.render(obj.price)
             end
           end
 
@@ -38,12 +32,7 @@ module Tradedoc
                 r.parse("cbc:TotalTax", :Money) { line.total_tax = it }
               end
               r.parse("cac:Item", :Product) { line.product = it }
-              r.with_node("cac:Price") do
-                line.price = Model::Price.new.tap do |price|
-                  r.parse("cbc:PriceAmount", :Money) { price.net = it }
-                  r.parse("cbc:BaseQuantity", :BigDecimal) { price.base_quantity = it }
-                end
-              end
+              r.parse("cac:Price", :Price) { line.price = it }
             end
           end
         end
