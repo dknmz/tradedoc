@@ -27,6 +27,14 @@ module Tradedoc
         def collection?
           many?
         end
+
+        def empty_value
+          if collection?
+            []
+          elsif type < Base
+            type.new
+          end
+        end
       end
 
       module Serialization
@@ -164,8 +172,31 @@ module Tradedoc
         public_send("#{attr}=", value)
       end
 
-      def merge(other)
-        to_h.deep_merge(other.to_h)
+      # Creates a copy of the current object and then does a deep merge/update
+      # with the values from the given input Hash or model instance.
+      #
+      # For example, with an invoice you could update only the supplier's name and city
+      # with a single Hash input:
+      #
+      #   doc.update(supplier: {
+      #     name: "New Name",
+      #     address: {city: "New City"}
+      #   })
+      #
+      # @param other [Hash | Tradedoc::Model::Base]
+      # @return [Object] A copy of the current object with updated attributes
+      def deep_merge(other)
+        dup.tap do |new_obj|
+          other.to_h.each do |key, value|
+            new_obj[key] = if value.nil?
+              new_obj.class.elements[key].empty_value
+            elsif (current_value = new_obj[key]).respond_to?(:deep_merge)
+              current_value.deep_merge(value)
+            else
+              value
+            end
+          end
+        end
       end
 
       def to_h
@@ -224,10 +255,8 @@ module Tradedoc
           # used directly by parsers and callers without having to manually
           # initialize them. e.g. be able to do `MyModel.new.lines.push(1)` or
           # `MyModel.new.contact.email = "user@example.com"`
-          if el.collection?
-            self[key] = []
-          elsif el.type < Base
-            self[key] = el.type.new
+          unless (empty_value = el.empty_value).nil?
+            self[key] = empty_value
           end
         end
       end
