@@ -199,8 +199,8 @@ module Tradedoc
           to_h == other
         in obj if obj.respond_to?(:to_h)
           to_h == other.to_h
-        in unmatched
-          raise "can't compare #{self.class.name} to #{unmatched}"
+        in _
+          false
         end
       end
 
