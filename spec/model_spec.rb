@@ -23,6 +23,17 @@ RSpec.describe(Tradedoc::Model::Base) do
     )
   end
 
+  describe "#attributes" do
+    subject(:result) { sample_object.attributes }
+
+    it "returns a Hash of element names and values" do
+      result.each do |k, v|
+        expect(k).to(be_a(Symbol))
+        expect(v).not_to(be_nil)
+      end
+    end
+  end
+
   describe "#deep_merge" do
     subject(:result) { sample_object.deep_merge(other) }
 

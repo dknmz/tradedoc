@@ -9,6 +9,8 @@
   to read/write documents as Tradedoc models.
 * `#deep_merge` on models. Duplicates the model and does a deep/recursive updated
   with the given values.
+* Model instances now expose `#attributes` as a Hash of element names and values,
+  excluding empty values.
 
 ### Changed
 

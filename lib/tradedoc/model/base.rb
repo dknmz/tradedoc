@@ -199,13 +199,24 @@ module Tradedoc
         end
       end
 
-      def to_h
+      # Get a hash of attributes as a key/value pair.
+      # @return [Hash<Symbol, Object>]
+      def attributes
         self.class.elements.keys.each_with_object({}) do |k, h|
           value = self[k]
 
-          next if self.class.empty?(value)
+          unless self.class.empty?(value)
+            h[k] = value
+          end
+        end
+      end
 
-          h[k] = case self[k]
+      # Get the current model as a Hash.
+      # Recursively converts nested objects to hashes too.
+      # Empty elements are excluded.
+      def to_h
+        attributes.each_with_object({}) do |(k, v), h|
+          h[k] = case v
           in Array => arr
             arr.map do |item|
               item.respond_to?(:to_h) ? item.to_h : item
@@ -219,7 +230,7 @@ module Tradedoc
       end
 
       def empty?
-        self.class.elements.keys.all? { self.class.empty?(self[it]) }
+        attributes.none?
       end
 
       def ==(other)
