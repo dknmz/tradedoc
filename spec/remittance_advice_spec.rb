@@ -67,6 +67,7 @@ RSpec.describe("Remittance Advice") do
       ],
       total_payment_amount: Money.new(1_734_24, "EUR"),
       payment_means: {
+        id: "1",
         type_code: :debit_transfer,
         payment_id: "pay_ewuORTH7LDTZTV3p",
         sending_account: {

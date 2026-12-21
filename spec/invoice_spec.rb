@@ -48,12 +48,14 @@ RSpec.describe(Tradedoc::Model::Invoice) do
       },
       payment_means: [
         {
+          id: "1",
           receiving_account: {
             scheme_name: "IBAN",
             account_number: "010000001"
           }
         },
         {
+          id: "2",
           receiving_account: {
             scheme_name: "SWIFT",
             account_number: "02000002",
