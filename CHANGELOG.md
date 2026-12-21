@@ -28,6 +28,7 @@
   returns a copy of the object with the updated values.
 * `Code` classes now have uniform behaviour. Each has a `key` and `value` that
   are a `Symbol` and `String` respectively.
+* Attributes for currencies are now a `Money::Currency`
 
 ### Removed
 

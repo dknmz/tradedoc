@@ -13,7 +13,7 @@ module Tradedoc
       has :invoice_type_code, String
 
       # [BT-5]
-      has :currency_code, String
+      has :currency, Money::Currency
 
       # [BT-9]
       has :due_date, Date

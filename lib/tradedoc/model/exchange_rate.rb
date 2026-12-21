@@ -1,8 +1,8 @@
 module Tradedoc
   module Model
     class ExchangeRate < Base
-      has :source_currency_code, String
-      has :target_currency_code, String
+      has :source_currency, Money::Currency
+      has :target_currency, Money::Currency
 
       # e.g. 1 USD = 0.92 EU, calculation rate is 0.92
       has :rate, BigDecimal

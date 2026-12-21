@@ -57,8 +57,8 @@ RSpec.describe("Remittance Advice") do
             issue_date: Date.new(2026, 7, 13)
           },
           exchange_rate: {
-            source_currency_code: "USD",
-            target_currency_code: "EUR",
+            source_currency: "USD",
+            target_currency: "EUR",
             rate: BigDecimal("0.867121"),
             date: Date.new(2026, 7, 13),
             market_id: "European Central Bank"

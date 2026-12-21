@@ -63,7 +63,7 @@ module Tradedoc
 
                 w.add("ram:ApplicableHeaderTradeSettlement") do
                   w.render(obj.purchase_order_number, as: "ram:PaymentReference")
-                  w.render(obj.currency_code, as: "ram:InvoiceCurrencyCode")
+                  w.render(obj.currency&.iso_code, as: "ram:InvoiceCurrencyCode")
 
                   w.render_list(obj.monetary_total&.tax_breakdown&.subtotals)
 
@@ -104,8 +104,8 @@ module Tradedoc
                   r.with_node("ram:ApplicableHeaderTradeSettlement") do
                     r.parse("ram:PaymentReference", :String) { inv.purchase_order_number = it }
                     r.parse("ram:InvoiceCurrencyCode", :String) do
-                      inv.currency_code = it
-                      default_currency = inv.currency_code
+                      inv.currency = it
+                      default_currency = inv.currency
                     end
                     r.parse_list("ram:SpecifiedTradeSettlementPaymentMeans", :PaymentMeans) { inv.payment_means = it }
                     r.with_node("ram:SpecifiedTradePaymentTerms") do
