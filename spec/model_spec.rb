@@ -5,11 +5,19 @@ RSpec.describe(Tradedoc::Model::Base) do
       has :country_code, String
     end)
 
+    stub_const("Foo::Line", Class.new(described_class) do
+      has :id, String
+      has :name, String
+      has :quantity, Integer
+      has :price, Money
+    end)
+
     stub_const("Foo::Company", Class.new(described_class) do
       has :id, String
       has :name, String
       has :billing_address, Foo::Address
       has :mailing_address, Foo::Address
+      has_many :lines, Foo::Line
     end)
   end
 
@@ -19,7 +27,10 @@ RSpec.describe(Tradedoc::Model::Base) do
       billing_address: {
         city: "Corpville",
         country_code: "GB"
-      }
+      },
+      lines: [
+        {id: "1", name: "Line 1", quantity: 10, price: Money.new(12345, "EUR")}
+      ]
     )
   end
 
@@ -122,8 +133,20 @@ RSpec.describe(Tradedoc::Model::Base) do
         billing_address: {
           city: "Corpville",
           country_code: "GB"
-        }
+        },
+        lines: [
+          {id: "1", name: "Line 1", quantity: 10, price: Money.new(12345, "EUR")}
+        ]
       }))
+    end
+  end
+
+  describe "#as_json" do
+    subject(:result) { sample_object.as_json }
+
+    it "serializes external types" do
+      result => {lines:}
+      expect(lines[0][:price]).to(eq(currency: "EUR", fractional: 12345))
     end
   end
 end

@@ -50,6 +50,10 @@ module Tradedoc
 
       def value = edifact_id
 
+      def as_json
+        edifact_id
+      end
+
       def to_h
         {id:, edifact_id:}
       end

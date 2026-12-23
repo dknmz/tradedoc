@@ -11,6 +11,7 @@
   with the given values.
 * Model instances now expose `#attributes` as a Hash of element names and values,
   excluding empty values.
+* Model instances now have `#as_json` to generate a Hash with no complex Ruby types as values.
 
 ### Changed
 

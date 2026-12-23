@@ -44,6 +44,22 @@ module Tradedoc
         end
       end
 
+      module SerializationRefinements
+        refine Money::Currency do
+          def as_json
+            iso_code
+          end
+        end
+
+        refine Money do
+          def as_json
+            {currency: currency.as_json, fractional:}
+          end
+        end
+      end
+
+      using SerializationRefinements
+
       class << self
         def is_document
           include(Serialization)
@@ -211,9 +227,11 @@ module Tradedoc
         end
       end
 
-      # Get the current model as a Hash.
-      # Recursively converts nested objects to hashes too.
-      # Empty elements are excluded.
+      # Get all non-empty attributes as a hash.
+      # Recursively converts descendant types to hashes using their own `to_h`
+      # if available, otherwise uses the value, whatever that may be.
+      #
+      # @return [Hash]
       def to_h
         attributes.each_with_object({}) do |(k, v), h|
           h[k] = case v
@@ -225,6 +243,25 @@ module Tradedoc
             obj.to_h
           in other
             other
+          end
+        end
+      end
+
+      # Get the model and all descendant types as JSON-compatible values i.e.
+      # no complex Ruby types. Only array, hash, numeric, string, and nil.
+      #
+      # @return [Hash]
+      def as_json
+        attributes.each_with_object({}) do |(k, v), h|
+          h[k] = case v
+          in Array => arr
+            arr.map do |item|
+              item.respond_to?(:as_json) ? item.as_json : item.to_s
+            end
+          in obj if obj.respond_to?(:as_json)
+            obj.as_json
+          in other
+            other.to_s
           end
         end
       end
