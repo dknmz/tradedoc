@@ -26,6 +26,8 @@
 * Calling `#to_h` on models no longer includes keys/attributes that were never
   explicitly assigned to the model.
   returns a copy of the object with the updated values.
+* `Code` classes now have uniform behaviour. Each has a `key` and `value` that
+  are a `Symbol` and `String` respectively.
 
 ### Removed
 

@@ -20,7 +20,7 @@ module Tradedoc
           end
 
           def self.dump(w, obj, as:)
-            element_name_root = TYPE_MAP.fetch(obj.type.id)
+            element_name_root = TYPE_MAP.fetch(obj.type.key)
 
             w.add(as) do
               w.add("cac:#{element_name_root}#{DREF_SUFFIX}") do
