@@ -7,63 +7,14 @@ module Tradedoc
     # "not the right" place for this, it's less bad than defining a list and then a mapping separately.
     #
     # This list comes from ISO-20022 `ExternalClearingSystemIdentificationCode`
-    class NationalClearingSystem
-      attr_reader :iso_code, :cefact_id, :label
-
-      def initialize(iso_code:, cefact_id:, label: nil)
-        @iso_code = iso_code
-        @cefact_id = cefact_id
-        @label = label || cefact_id.sub(/ID$/, "")
-      end
-
-      def to_h
-        {iso_code:, cefact_id:, label:}
-      end
-
-      def as_json
-        iso_code
-      end
-
-      def deconstruct_keys(keys)
-        to_h
-      end
-
-      def hash
-        to_h.hash
-      end
-
-      def key = label
-
-      def value = iso_code
-
-      def ==(other)
-        case other
-        in NationalClearingSystem => t
-          t.hash == hash
-        in String | Symbol => pattern
-          self == self.class.get(pattern)
-        in Hash => h
-          to_h == h
-        in _
-          false
-        end
-      end
-
-      def eql?(other)
-        self == other
-      end
-
+    class NationalClearingSystem < Base
       class << self
-        def all
-          @values.values
-        end
-
         def find_by_iso_code(input)
-          @values[input]
+          all.detect { it.value == input }
         end
 
         def find_by_cefact_id(cefact_id)
-          @values.detect { it.cefact_id == cefact_id }
+          all.detect { it.cefact_id == cefact_id }
         end
 
         def parse(input)
@@ -76,18 +27,30 @@ module Tradedoc
 
         private
 
-        def register(iso_code, cefact_id, label: nil)
-          @values ||= {}
-          if @values.key?(iso_code)
-            raise ArgumentError, "'#{iso_code}' already registered"
-          end
+        def register(iso_code, cefact_id, label: nil, key: nil)
+          key ||= generate_key_from(cefact_id)
 
-          @values[iso_code] = new(iso_code:, cefact_id:, label:).freeze
+          super(key, iso_code, cefact_id:, label:)
         end
 
-        def lock_registry!
-          @values.freeze
+        def generate_key_from(input)
+          input = input.sub(/ID$/, "_id")
+          input = input.gsub(/(?<=[a-z])([A-Z])/) { "_" + it }
+          input.downcase.to_sym
         end
+      end
+
+      attr_reader :cefact_id, :label
+
+      def initialize(key, value, cefact_id:, label: nil)
+        super(key, value)
+
+        @cefact_id = cefact_id
+        @label = label
+      end
+
+      def iso_code
+        value
       end
 
       register "CUID", "ChipsUniversalID"
@@ -99,7 +62,7 @@ module Tradedoc
       register "CHSIC", "SICID"
       register "DEBLZ", "GermanBankleitzahlID"
       register "ESNCC", "SpanishDomesticInterbankingID"
-      register "GBDSC", "UKSortCodeID"
+      register "GBDSC", "UKSortCodeID", key: :uk_sort_code_id
       register "GRBIC", "HellenicBankID"
       register "HKNCC", "HongKongBankID"
       register "IENCC", "IrishNSCID"
@@ -111,10 +74,8 @@ module Tradedoc
       register "PTNCC", "PortugueseNCCID"
       register "RUCBC", "RussianCentralBankID"
       register "USABA", "FedwireRoutingNumberID"
-      register "USPID", "CHIPSParticipantID"
+      register "USPID", "CHIPSParticipantID", key: :chips_participant_id
       register "ZANCC", "SouthAfricanNCCID"
-
-      lock_registry!
     end
   end
 end
