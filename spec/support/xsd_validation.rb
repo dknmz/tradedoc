@@ -15,3 +15,7 @@ module Tradedoc
     end
   end
 end
+
+RSpec.configure do |config|
+  config.include(Tradedoc::Test::XSDValidation)
+end
