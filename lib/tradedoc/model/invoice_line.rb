@@ -10,8 +10,9 @@ module Tradedoc
       # [BT-129]
       has :invoiced_quantity, Quantity
 
-      # [BT-131] Total after discounts and charges, excluding vat
-      has :total_excluding_tax, Money
+      # [BT-131]
+      has :total_excluding_tax, Money,
+        description: "Total after discounts and charges, but excluding tax."
 
       has :product, Product
 

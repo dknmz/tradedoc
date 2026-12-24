@@ -3,6 +3,8 @@
 
 ### Added
 
+* Support for **Order** documents. This allows generating an outgoing purchase order
+  to send to a supplier. At present only **UBL** encoding/decoding is supported.
 * Handling invoice business process and specification IDs. Required for Peppol.
 * Handling trade party electronic address. Required for Peppol.
 * New **ActiveRecord** integration with `has_tradedoc` macro on XML or string fields
@@ -28,6 +30,7 @@
   returns a copy of the object with the updated values.
 * `Code` classes now have uniform behaviour. Each has a `key` and `value` that
   are a `Symbol` and `String` respectively.
+* Attributes for currencies are now a `Money::Currency`
 
 ### Removed
 

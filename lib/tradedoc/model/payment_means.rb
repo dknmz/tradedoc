@@ -1,6 +1,8 @@
 module Tradedoc
   module Model
     class PaymentMeans < Base
+      has :id, String
+
       # [BT-81]
       has :type_code, Code::PaymentMeansType
 

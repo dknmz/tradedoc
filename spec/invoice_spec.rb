@@ -8,7 +8,7 @@ RSpec.describe(Tradedoc::Model::Invoice) do
       invoice_number: "INV-260824-40000",
       issue_date: Date.new(2026, 8, 24),
       invoice_type_code: "380",
-      currency_code: "EUR",
+      currency: "EUR",
       due_date: Date.new(2026, 9, 30),
       purchase_order_number: "PO-12345",
       note: "Please pay promptly",
@@ -48,12 +48,14 @@ RSpec.describe(Tradedoc::Model::Invoice) do
       },
       payment_means: [
         {
+          id: "1",
           receiving_account: {
             scheme_name: "IBAN",
             account_number: "010000001"
           }
         },
         {
+          id: "2",
           receiving_account: {
             scheme_name: "SWIFT",
             account_number: "02000002",
@@ -115,7 +117,7 @@ RSpec.describe(Tradedoc::Model::Invoice) do
         issue_date: be_a(Date),
         invoice_number: be_a(String),
         invoice_type_code: "380",
-        currency_code: be_a(String),
+        currency: be_a(Money::Currency),
         due_date: be_a(Date)
       ))
     end

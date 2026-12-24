@@ -15,6 +15,8 @@ module Tradedoc
                 w.add("ram:Information", msg)
               end
 
+              w.render(obj.id, as: "ram:ID")
+
               w.render(obj.sending_account, as: "PayerPartyDebtorFinancialAccount")
               w.render(obj.receiving_account, as: "PayeePartyCreditorFinancialAccount")
 
@@ -30,6 +32,8 @@ module Tradedoc
               r.with_nodes("ram:Information") do
                 pm.messages.push(r.text)
               end
+
+              r.parse("ram:ID", :String) { pm.id = it }
 
               r.parse("ram:PayerPartyDebtorFinancialAccount", :FinancialAccount) { pm.sending_account = it }
               r.parse("ram:PayerSpecifiedDebtorFinancialInstitution", :FinancialInstitution) do

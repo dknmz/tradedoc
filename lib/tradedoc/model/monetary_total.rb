@@ -2,18 +2,27 @@ module Tradedoc
   module Model
     # [BG-22] Totals for a document
     class MonetaryTotal < Base
-      # [BT-106] Sum of all line items' net amounts. No tax.
-      #   (quantity * unit price) - line-level discounts
-      has :line_items_tax_exclusive, Money
+      # [BT-106]
+      has :line_items_tax_exclusive, Money, description: <<~MD
+        Sum of all line item prices but without any tax applied.
 
-      # [BT-107] Document-level discounts (aka allowances) e.g. "10% off everything"
-      has :discounts, Money
+        `(quantity * unit price) - line-level discounts`
+      MD
 
-      # [BT-108] Document-level charges e.g. shipping, processing
-      has :charges, Money
+      # [BT-107]
+      has :discounts, Money, description: <<~MD
+        Document-level discounts e.g. 10% off everything, €100 new customer discount.
+        Also known as non-charge allowances.
+      MD
+
+      # [BT-108]
+      has :charges, Money, description: <<~MD
+        Document-level charges e.g. shipping and handling fees.
+        Also known as charge allowances.
+      MD
 
       # [BT-109] aka. net amount
-      has :tax_exclusive, Money
+      has :tax_exclusive, Money, description: "Net amount"
 
       has :tax_breakdown, TaxBreakdown
 

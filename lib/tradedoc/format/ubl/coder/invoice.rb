@@ -34,7 +34,7 @@ module Tradedoc
               w.render(obj.due_date, as: "DueDate")
               w.render(obj.invoice_type_code, as: "cbc:InvoiceTypeCode", listAgencyID: Code::Agency::CEFACT)
               w.render(obj.note, as: "cbc:Note")
-              w.render(obj.currency_code, as: "cbc:DocumentCurrencyCode", listAgencyID: Code::Agency::CEFACT)
+              w.render(obj.currency&.iso_code, as: "cbc:DocumentCurrencyCode", listAgencyID: Code::Agency::CEFACT)
               w.render(obj.invoice_period, as: "InvoicePeriod")
               w.render(obj.purchase_order_number) do |po_number|
                 w.add("cac:OrderReference") do
@@ -67,7 +67,7 @@ module Tradedoc
                 r.parse("cbc:DueDate", :Date) { inv.due_date = it }
                 r.parse("cbc:InvoiceTypeCode", :String) { inv.invoice_type_code = it }
                 r.parse("cbc:Note", :String) { inv.note = it }
-                r.parse("cbc:DocumentCurrencyCode", :String) { inv.currency_code = it }
+                r.parse("cbc:DocumentCurrencyCode", :String) { inv.currency = it }
                 r.parse("cac:InvoicePeriod", :Period) { inv.invoice_period = it }
                 r.parse("cac:AccountingSupplierParty", :TradeParty) { inv.supplier = it }
                 r.parse("cac:AccountingCustomerParty", :TradeParty) { inv.buyer = it }

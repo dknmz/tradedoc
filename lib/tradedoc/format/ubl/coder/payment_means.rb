@@ -9,6 +9,7 @@ module Tradedoc
 
           def self.dump(w, obj, as: "cac:PaymentMeans")
             w.add(as) do
+              w.render(obj.id, as: "cbc:ID")
               w.add("cbc:PaymentMeansCode", obj.type_code.code, listID: "UN/CE 4461", listAgencyID: Code::Agency::CEFACT)
               w.render(obj.instruction_id, as: "cbc:InstructionID")
               obj.messages.each do |msg|
@@ -22,6 +23,7 @@ module Tradedoc
 
           def self.parse(r)
             ruby_type.new.tap do |obj|
+              r.parse("cbc:ID", :String) { obj.id = it }
               r.parse("cbc:PaymentMeansCode", :String) { obj.type_code = it }
               r.parse("cbc:PaymentID", :String) { obj.payment_id = it }
               r.parse("cbc:InstructionID", :String) { obj.instruction_id = it }
