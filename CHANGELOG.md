@@ -7,6 +7,11 @@
 * Handling trade party electronic address. Required for Peppol.
 * New **ActiveRecord** integration with `has_tradedoc` macro on XML or string fields
   to read/write documents as Tradedoc models.
+* `#deep_merge` on models. Duplicates the model and does a deep/recursive updated
+  with the given values.
+* Model instances now expose `#attributes` as a Hash of element names and values,
+  excluding empty values.
+* Model instances now have `#as_json` to generate a Hash with no complex Ruby types as values.
 
 ### Changed
 
@@ -20,6 +25,11 @@
 * Trying to assign a non-enumerable value to a collection will raise an `ArgumentError`.
 * Calling `#to_h` on models no longer includes keys/attributes that were never
   explicitly assigned to the model.
+  returns a copy of the object with the updated values.
+
+### Removed
+
+* `#merge` method on models. Replaced with `#deep_merge`.
 
 ### Fixed
 

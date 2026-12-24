@@ -64,6 +64,10 @@ module Tradedoc
         {id:, cefact_id:, label:}
       end
 
+      def as_json
+        cefact_id
+      end
+
       def deconstruct_keys(keys)
         to_h
       end
